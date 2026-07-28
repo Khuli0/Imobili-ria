@@ -15,9 +15,9 @@ const CONFIG = {
     phone: '(11) 4002-8922',
     email: 'contato@vivereimoveis.com.br',
     address: 'Av. Brigadeiro Faria Lima, 1234 - São Paulo, SP',
-    instagram: 'https://instagram.com/vivereimoveis',
-    facebook: 'https://facebook.com/vivereimoveis',
-    youtube: 'https://youtube.com/@vivereimoveis'
+    instagram: 'https://instagram.com/vivereimoveis111',
+    facebook: 'https://facebook.com/vivereimoveis111',
+    youtube: 'https://youtube.com/@vivereimoveis111'
   },
 
   // Quantidade de imóveis carregados por página (paginação / lazy load)

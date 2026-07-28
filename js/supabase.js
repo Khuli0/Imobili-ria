@@ -57,9 +57,13 @@ const SupabaseAPI = {
       .order('featured', { ascending: false })
       .order('created_at', { ascending: false });
 
-    if (filters.type) query = query.eq('type', filters.type);
-    if (filters.city) query = query.ilike('city', `%${filters.city}%`);
-    if (filters.purpose) query = query.eq('purpose', filters.purpose);
+    if (filters.type) query = query.ilike('type', filters.type.trim());
+    if (filters.city) {
+      // Remove acentos do texto digitado para comparar com a coluna "city_unaccent"
+      const normalizedCity = filters.city.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      query = query.ilike('city_unaccent', `%${normalizedCity}%`);
+    }
+    if (filters.purpose) query = query.ilike('purpose', filters.purpose.trim());
     if (filters.minPrice) query = query.gte('price', filters.minPrice);
     if (filters.maxPrice) query = query.lte('price', filters.maxPrice);
     if (filters.featured) query = query.eq('featured', true);
