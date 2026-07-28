@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vívere Imóveis | Compra, Venda e Aluguel de Imóveis Premium</title>
+  <meta name="description" content="Encontre o imóvel ideal para você. As melhores oportunidades de compra, venda e aluguel de casas, apartamentos e lançamentos com atendimento especializado." />
+  <meta name="keywords" content="imobiliária, imóveis, comprar casa, alugar apartamento, lançamentos imobiliários, financiamento imobiliário" />
+  <meta name="author" content="Vívere Imóveis" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.vivereimoveis.com.br/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vívere Imóveis | Encontre o imóvel ideal para você" />
+  <meta property="og:description" content="As melhores oportunidades de compra, venda e aluguel de imóveis com atendimento especializado." />
+  <meta property="og:image" content="assets/banners/og-image.jpg" />
+  <meta property="og:url" content="https://www.vivereimoveis.com.br/" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Vívere Imóveis" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vívere Imóveis | Encontre o imóvel ideal para você" />
+  <meta name="twitter:description" content="As melhores oportunidades de compra, venda e aluguel de imóveis com atendimento especializado." />
+  <meta name="twitter:image" content="assets/banners/og-image.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- Schema.org: RealEstateAgent -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "Vívere Imóveis",
+    "image": "assets/logo/logo.png",
+    "telephone": "+55-11-4002-8922",
+    "email": "contato@vivereimoveis.com.br",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Brigadeiro Faria Lima, 1234",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    },
+    "url": "https://www.vivereimoveis.com.br/"
+  }
+  </script>
+
+  <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">
+          <img src="assets/logo/logo.png" alt="" srcset="">
+        </span>
+        <span data-company-name>Vívere Imóveis</span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="is-active">Início</a>
+        <a href="index.html#imoveis">Imóveis</a>
+        <a href="pages/sobre.html">Sobre</a>
+        <a href="index.html#corretores">Corretores</a>
+        <a href="pages/contato.html">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="pages/favoritos.html" class="btn-icon favorites-btn" aria-label="Favoritos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.2-4.6-9.7-9.1C.6 8.6 2 5 5.6 4.4c2-.3 3.8.6 4.9 2.2 1.1-1.6 2.9-2.5 4.9-2.2C18.9 5 20.3 8.6 18.6 11.9 16.1 16.4 12 21 12 21z"/></svg>
+          <span class="favorites-count" data-favorites-count>0</span>
+        </a>
+        <a href="#" class="btn btn-primary btn-sm" data-whatsapp-link data-whatsapp-message="Olá! Gostaria de falar com um corretor.">Falar no WhatsApp</a>
+        <button class="menu-toggle" data-menu-toggle aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" data-mobile-menu>
+    <a href="index.html" class="logo">
+      <span class="logo-mark">
+        <img src="assets/logo/logo.png" alt="Vívere Imóveis" />
+      </span>
+      <span data-company-name>Vívere Imóveis</span>
+    </a>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="index.html#imoveis">Imóveis</a>
+      <a href="pages/sobre.html">Sobre</a>
+      <a href="index.html#corretores">Corretores</a>
+      <a href="pages/favoritos.html">Favoritos</a>
+      <a href="pages/contato.html">Contato</a>
+    </nav>
+    <a href="#" class="btn btn-primary btn-block" data-whatsapp-link>Falar no WhatsApp</a>
+  </div>
+  <div class="overlay" data-overlay></div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-bg">
+        <img src="assets/banners/hero-house.jpg" alt="Casa moderna com piscina ao entardecer" loading="eager" />
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-text">
+          <span class="hero-tag"><span class="dot"></span> Mais de 1.200 imóveis disponíveis</span>
+          <h1 class="hero-title">Encontre o imóvel ideal para você.</h1>
+          <p class="hero-desc">As melhores oportunidades de compra, venda e aluguel.</p>
+
+          <div class="hero-actions">
+            <a href="#imoveis" class="btn btn-primary">Ver imóveis</a>
+            <a href="#" class="btn btn-outline" data-whatsapp-link data-whatsapp-message="Olá! Quero falar sobre um imóvel.">Falar no WhatsApp</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>15+</strong><span>Anos de mercado</span></div>
+            <div class="hero-stat"><strong>3.400+</strong><span>Imóveis vendidos</span></div>
+            <div class="hero-stat"><strong>98%</strong><span>Clientes satisfeitos</span></div>
+          </div>
+        </div>
+
+        <form class="search-bar" data-search-form>
+          <div class="search-field">
+            <label for="search-type">Tipo</label>
+            <select id="search-type" name="type">
+              <option value="">Todos os tipos</option>
+              <option value="casa">Casa</option>
+              <option value="apartamento">Apartamento</option>
+              <option value="cobertura">Cobertura</option>
+              <option value="terreno">Terreno</option>
+              <option value="comercial">Comercial</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="search-city">Cidade</label>
+            <input type="text" id="search-city" name="city" placeholder="Ex: São Paulo" />
+          </div>
+          <div class="search-field">
+            <label for="search-purpose">Finalidade</label>
+            <select id="search-purpose" name="purpose">
+              <option value="">Comprar ou alugar</option>
+              <option value="venda">Comprar</option>
+              <option value="aluguel">Alugar</option>
+              <option value="lancamento">Lançamento</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="search-price">Preço máximo</label>
+            <select id="search-price" name="maxPrice">
+              <option value="">Sem limite</option>
+              <option value="300000">Até R$ 300 mil</option>
+              <option value="600000">Até R$ 600 mil</option>
+              <option value="1000000">Até R$ 1 milhão</option>
+              <option value="3000000">Até R$ 3 milhões</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            Buscar
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ DESTAQUES ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Categorias</span>
+          <h2 class="section-title">O que você procura?</h2>
+          <p class="section-subtitle">Navegue pelas principais categorias de imóveis</p>
+        </div>
+
+        <div class="highlights">
+          <div class="highlight-card reveal" data-delay="1">
+            <div class="highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></div>
+            <h3>Compra</h3>
+            <p>Imóveis à venda selecionados para realizar o seu sonho.</p>
+            <span class="highlight-link">Explorar →</span>
+          </div>
+          <div class="highlight-card reveal" data-delay="2">
+            <div class="highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+            <h3>Venda</h3>
+            <p>Anuncie e venda seu imóvel com segurança e agilidade.</p>
+            <span class="highlight-link">Explorar →</span>
+          </div>
+          <div class="highlight-card reveal" data-delay="3">
+            <div class="highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16"/></svg></div>
+            <h3>Aluguel</h3>
+            <p>Encontre o imóvel perfeito para alugar sem burocracia.</p>
+            <span class="highlight-link">Explorar →</span>
+          </div>
+          <div class="highlight-card reveal" data-delay="4">
+            <div class="highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/></svg></div>
+            <h3>Lançamentos</h3>
+            <p>Os empreendimentos mais recentes antes de todo mundo.</p>
+            <span class="highlight-link">Explorar →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ IMÓVEIS EM DESTAQUE / LISTAGEM ============ -->
+    <section class="section section-light" id="imoveis">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-head">
+            <span class="section-eyebrow">Nosso portfólio</span>
+            <h2 class="section-title">Imóveis disponíveis</h2>
+            <p class="section-subtitle">Confira todas as oportunidades — os destaques aparecem primeiro</p>
+          </div>
+        </div>
+
+        <div class="properties-grid" data-properties-list></div>
+
+        <div class="load-more-wrap">
+          <button class="btn btn-ghost" data-load-more style="display:none;">Carregar mais imóveis</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE A EMPRESA ============ -->
+    <section class="section">
+      <div class="container about-grid">
+        <div class="about-media reveal-left">
+          <img src="assets/images/office.jpg" alt="Escritório da Vívere Imóveis" loading="lazy" />
+          <div class="about-media-badge">
+            <div class="highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+            <div>
+              <strong>Compra 100% segura</strong>
+              <div style="font-size:var(--fs-xs); color:var(--color-gray);">Documentação verificada</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-text reveal-right">
+          <span class="section-eyebrow">Sobre nós</span>
+          <h2>Tradição e inovação para realizar o seu novo capítulo</h2>
+          <p>Há mais de 15 anos conectamos pessoas aos imóveis certos. Combinamos tecnologia, atendimento humano e um portfólio criterioso para tornar cada negociação simples, transparente e segura.</p>
+
+          <ul class="about-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Equipe de corretores especialistas</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Suporte completo em financiamento</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Avaliação gratuita do seu imóvel</li>
+          </ul>
+
+          <a href="pages/sobre.html" class="btn btn-primary">Conheça nossa história</a>
+
+          <div class="counters-grid">
+            <div class="counter-item"><strong data-counter="15">0</strong><span>Anos de experiência</span></div>
+            <div class="counter-item"><strong data-counter="3400">0</strong><span>Imóveis vendidos</span></div>
+            <div class="counter-item"><strong data-counter="8200">0</strong><span>Clientes atendidos</span></div>
+            <div class="counter-item"><strong data-counter="42">0</strong><span>Corretores</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DIFERENCIAIS ============ -->
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Diferenciais</span>
+          <h2 class="section-title">Por que escolher a Vívere</h2>
+          <p class="section-subtitle">Cuidamos de cada detalhe da sua jornada imobiliária</p>
+        </div>
+
+        <div class="diff-grid">
+          <div class="diff-card reveal" data-delay="1">
+            <div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+            <h3>Atendimento personalizado</h3>
+            <p>Um especialista dedicado a entender exatamente o que você procura.</p>
+          </div>
+          <div class="diff-card reveal" data-delay="2">
+            <div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></div>
+            <h3>Financiamento facilitado</h3>
+            <p>Parceria com os principais bancos para as melhores condições.</p>
+          </div>
+          <div class="diff-card reveal" data-delay="3">
+            <div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></div>
+            <h3>Avaliação gratuita</h3>
+            <p>Descubra o valor real de mercado do seu imóvel sem custo.</p>
+          </div>
+          <div class="diff-card reveal" data-delay="4">
+            <div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+            <h3>Compra segura</h3>
+            <p>Processos transparentes com validação jurídica completa.</p>
+          </div>
+          <div class="diff-card reveal" data-delay="5">
+            <div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/></svg></div>
+            <h3>Documentação completa</h3>
+            <p>Cuidamos de toda a burocracia para você não se preocupar.</p>
+          </div>
+          <div class="diff-card reveal" data-delay="6">
+            <div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></div>
+            <h3>Especialistas no mercado</h3>
+            <p>Equipe com profundo conhecimento de cada região atendida.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEPOIMENTOS ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Depoimentos</span>
+          <h2 class="section-title">O que nossos clientes dizem</h2>
+        </div>
+
+        <div class="testimonials-wrap" data-testimonials>
+          <div class="testimonials-track">
+            <div class="testimonials-slides" data-testimonials-track></div>
+          </div>
+          <div class="testimonials-nav">
+            <button class="btn-icon" data-testimonials-prev aria-label="Depoimento anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="testimonials-dots" data-testimonials-dots></div>
+            <button class="btn-icon" data-testimonials-next aria-label="Próximo depoimento">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CORRETORES ============ -->
+    <section class="section section-light" id="corretores">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Nossa equipe</span>
+          <h2 class="section-title">Corretores especialistas</h2>
+          <p class="section-subtitle">Profissionais prontos para te ajudar a encontrar o imóvel ideal</p>
+        </div>
+
+        <div class="agents-grid" data-agents-list>
+          <!-- Injetado via js/app.js (agents) a partir do Supabase -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Dúvidas frequentes</span>
+          <h2 class="section-title">Perguntas frequentes</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question">Como funciona o processo de financiamento?
+              <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-answer"><p>Nossa equipe analisa seu perfil e conecta você às melhores instituições financeiras, cuidando de toda a simulação e documentação necessária.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Preciso pagar para anunciar meu imóvel?
+              <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-answer"><p>Não. A avaliação e o cadastro do seu imóvel em nossa plataforma são totalmente gratuitos.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Quanto tempo leva para vender um imóvel?
+              <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-answer"><p>O prazo varia conforme região e valor de mercado, mas nossa média está entre 60 e 90 dias com a precificação correta.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Vocês auxiliam com a documentação?
+              <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-answer"><p>Sim, cuidamos de toda a documentação necessária para compra, venda e locação com total segurança jurídica.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOCALIZAÇÃO ============ -->
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Onde estamos</span>
+          <h2 class="section-title">Nossa localização</h2>
+          <p class="section-subtitle" data-company-address>Av. Brigadeiro Faria Lima, 1234 - São Paulo, SP</p>
+        </div>
+
+        <div class="map-wrap reveal-scale">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14624.988!2d-46.6889!3d-23.5859!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1"
+            allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de localização"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>
+            <span data-company-name>Vívere Imóveis</span>
+          </a>
+          <p>Conectando pessoas aos imóveis certos com transparência, tecnologia e atendimento humano há mais de 15 anos.</p>
+          <div class="footer-social">
+            <a href="#" data-company-instagram aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a>
+            <a href="#" data-company-facebook aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 9V6a2 2 0 0 1 2-2h2V0h-3a5 5 0 0 0-5 5v4H7v4h3v11h4V13h3l1-4h-4z"/></svg></a>
+            <a href="#" data-company-youtube aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="index.html#imoveis">Imóveis</a></li>
+            <li><a href="pages/sobre.html">Sobre nós</a></li>
+            <li><a href="pages/contato.html">Contato</a></li>
+            <li><a href="pages/favoritos.html">Favoritos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <ul>
+            <li data-company-phone>(11) 4002-8922</li>
+            <li><a href="#" data-company-email>contato@vivereimoveis.com.br</a></li>
+            <li data-company-address>Av. Brigadeiro Faria Lima, 1234 - São Paulo, SP</li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-newsletter">
+          <h4>Newsletter</h4>
+          <p style="font-size:var(--fs-sm);">Receba os melhores imóveis direto no seu e-mail.</p>
+          <form data-newsletter-form>
+            <input type="email" placeholder="Seu e-mail" required />
+            <button type="submit" class="btn-icon" aria-label="Inscrever">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span data-current-year>2026</span> Vívere Imóveis. Todos os direitos reservados.</span>
+        <span>CRECI 00000-J · Desenvolvido com dedicação</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="whatsapp-float" data-whatsapp-link data-whatsapp-message="Olá! Gostaria de mais informações." aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-1 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5C10 9 9.4 7.6 9.1 7c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4-.1-.1-.3-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg>
+  </a>
+
+  <button class="back-to-top" data-back-to-top aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script src="config/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/properties.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/slider.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Renderiza os corretores em destaque na home
+    document.addEventListener('DOMContentLoaded', async () => {
+      const wrap = document.querySelector('[data-agents-list]');
+      if (!wrap) return;
+      const { data } = await SupabaseAPI.getAgents();
+      if (!data || !data.length) { wrap.closest('section').style.display = 'none'; return; }
+
+      wrap.innerHTML = data.slice(0, 4).map((agent, i) => `
+        <div class="agent-card reveal" data-delay="${i + 1}">
+          <div class="agent-media"><img src="${agent.photo}" alt="${Utils.escapeHtml(agent.name)}" loading="lazy" /></div>
+          <div class="agent-body">
+            <h3>${Utils.escapeHtml(agent.name)}</h3>
+            <span>${Utils.escapeHtml(agent.specialty || '')}</span>
+            <div class="agent-social">
+              <a href="${Utils.buildWhatsAppUrl(agent.phone, 'Olá ' + agent.name + ', vi seu perfil no site e gostaria de conversar.')}" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg></a>
+              <a href="${agent.instagram || '#'}" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      Animations.observe(wrap.querySelectorAll('.reveal'));
+    });
+  </script>
+</body>
+</html>

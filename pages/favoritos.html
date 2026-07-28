@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meus favoritos | Vívere Imóveis</title>
+  <meta name="description" content="Confira os imóveis que você salvou como favoritos na Vívere Imóveis." />
+  <meta name="robots" content="noindex, follow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="../assets/logo/favicon.png" />
+
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+
+  <style>
+    .page-hero { padding: calc(var(--header-height) + var(--space-xl)) 0 var(--space-lg); background: var(--color-light-gray); text-align: center; }
+    .page-hero h1 { font-size: var(--fs-2xl); margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+  <header class="header header--solid">
+    <div class="container">
+      <a href="../index.html" class="logo">
+        <span class="logo-mark">
+          <img src="../assets/logo/logo.png" alt="Vívere Imóveis" />
+        </span>
+        <span data-company-name>Vívere Imóveis</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="../index.html">Início</a>
+        <a href="../index.html#imoveis">Imóveis</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="../index.html#corretores">Corretores</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <a href="favoritos.html" class="btn-icon favorites-btn is-active" aria-label="Favoritos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.2-4.6-9.7-9.1C.6 8.6 2 5 5.6 4.4c2-.3 3.8.6 4.9 2.2 1.1-1.6 2.9-2.5 4.9-2.2C18.9 5 20.3 8.6 18.6 11.9 16.1 16.4 12 21 12 21z"/></svg>
+          <span class="favorites-count" data-favorites-count>0</span>
+        </a>
+        <a href="#" class="btn btn-primary btn-sm" data-whatsapp-link>Falar no WhatsApp</a>
+        <button class="menu-toggle" data-menu-toggle aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" data-mobile-menu>
+    <a href="../index.html" class="logo">
+      <span class="logo-mark">
+        <img src="../assets/logo/logo.png" alt="Vívere Imóveis" />
+      </span>
+      <span data-company-name>Vívere Imóveis</span>
+    </a>
+    <nav>
+      <a href="../index.html">Início</a>
+      <a href="../index.html#imoveis">Imóveis</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+    <a href="#" class="btn btn-primary btn-block" data-whatsapp-link>Falar no WhatsApp</a>
+  </div>
+  <div class="overlay" data-overlay></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-eyebrow">Meus favoritos</span>
+        <h1>Imóveis que você salvou</h1>
+        <p class="section-subtitle">Seus favoritos ficam guardados neste navegador.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="properties-grid" data-favorites-list></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0; padding-top: var(--space-md);">
+        <span>© <span data-current-year>2026</span> Vívere Imóveis. Todos os direitos reservados.</span>
+        <a href="../index.html">Voltar para a página inicial</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="whatsapp-float" data-whatsapp-link aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-1 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5C10 9 9.4 7.6 9.1 7c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4-.1-.1-.3-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg>
+  </a>
+  <button class="back-to-top" data-back-to-top aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="../config/config.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/toast.js"></script>
+  <script src="../js/favorites.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/cards.js"></script>
+  <script src="../js/menu.js"></script>
+  <script src="../js/app.js"></script>
+
+  <script>
+    /**
+     * Carrega os imóveis favoritados (IDs salvos em localStorage) diretamente do Supabase.
+     */
+    document.addEventListener('DOMContentLoaded', async () => {
+      const container = document.querySelector('[data-favorites-list]');
+      const ids = Favorites.getAll();
+
+      if (!ids.length) {
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7.2-4.6-9.7-9.1C.6 8.6 2 5 5.6 4.4c2-.3 3.8.6 4.9 2.2 1.1-1.6 2.9-2.5 4.9-2.2C18.9 5 20.3 8.6 18.6 11.9 16.1 16.4 12 21 12 21z"/></svg>
+            <p>Você ainda não salvou nenhum imóvel.</p>
+            <a href="../index.html#imoveis" class="btn btn-primary mt-lg">Explorar imóveis</a>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = Array(Math.min(ids.length, 6)).fill(Cards.renderSkeleton()).join('');
+
+      const results = await Promise.all(ids.map((id) => SupabaseAPI.getPropertyById(id)));
+      const properties = results.map((r) => r.data).filter(Boolean);
+
+      // Ajusta o link "Ver detalhes" (estamos dentro de /pages/, então sem prefixo "pages/")
+      Cards.mount(container, properties, 'imovel.html');
+
+      // Remove da listagem instantaneamente ao desfavoritar
+      document.addEventListener('favorites:changed', () => {
+        const stillFav = Favorites.getAll();
+        container.querySelectorAll('[data-property-id]').forEach((card) => {
+          if (!stillFav.includes(card.getAttribute('data-property-id'))) {
+            card.remove();
+          }
+        });
+        if (!stillFav.length) {
+          location.reload();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre nós | Vívere Imóveis</title>
+  <meta name="description" content="Conheça a história, os valores e a equipe da Vívere Imóveis, referência em compra, venda e aluguel de imóveis." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="../assets/logo/favicon.png" />
+
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+
+  <style>
+    .page-hero { padding: calc(var(--header-height) + var(--space-xl)) 0 var(--space-xl); background: var(--color-light-gray); text-align: center; }
+    .page-hero h1 { font-size: var(--fs-2xl); margin-bottom: 8px; }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+
+    @media (max-width: 768px) {
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header header--solid">
+    <div class="container">
+      <a href="../index.html" class="logo">
+        <span class="logo-mark">
+          <img src="../assets/logo/logo.png" alt="Vívere Imóveis" />
+        </span>
+        <span data-company-name>Vívere Imóveis</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="../index.html">Início</a>
+        <a href="../index.html#imoveis">Imóveis</a>
+        <a href="sobre.html" class="is-active">Sobre</a>
+        <a href="../index.html#corretores">Corretores</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <a href="favoritos.html" class="btn-icon favorites-btn" aria-label="Favoritos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.2-4.6-9.7-9.1C.6 8.6 2 5 5.6 4.4c2-.3 3.8.6 4.9 2.2 1.1-1.6 2.9-2.5 4.9-2.2C18.9 5 20.3 8.6 18.6 11.9 16.1 16.4 12 21 12 21z"/></svg>
+          <span class="favorites-count" data-favorites-count>0</span>
+        </a>
+        <a href="#" class="btn btn-primary btn-sm" data-whatsapp-link>Falar no WhatsApp</a>
+        <button class="menu-toggle" data-menu-toggle aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" data-mobile-menu>
+    <a href="../index.html" class="logo">
+      <span class="logo-mark">
+        <img src="../assets/logo/logo.png" alt="Vívere Imóveis" />
+      </span>
+      <span data-company-name>Vívere Imóveis</span>
+    </a>
+    <nav>
+      <a href="../index.html">Início</a>
+      <a href="../index.html#imoveis">Imóveis</a>
+      <a href="favoritos.html">Favoritos</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+    <a href="#" class="btn btn-primary btn-block" data-whatsapp-link>Falar no WhatsApp</a>
+  </div>
+  <div class="overlay" data-overlay></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-eyebrow">Nossa história</span>
+        <h1>Construindo relações de confiança, um imóvel de cada vez</h1>
+        <p class="section-subtitle">Desde 2011 ajudando pessoas a encontrarem o lugar certo para viver e investir.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container about-grid">
+        <div class="about-media reveal-left">
+          <img src="../assets/images/office.jpg" alt="Equipe Vívere Imóveis" loading="lazy" />
+        </div>
+        <div class="about-text reveal-right">
+          <span class="section-eyebrow">Quem somos</span>
+          <h2>Mais do que uma imobiliária, um parceiro para a sua jornada</h2>
+          <p>A Vívere Imóveis nasceu com o propósito de simplificar a experiência de comprar, vender e alugar imóveis. Ao longo dos anos, construímos uma equipe de especialistas apaixonados por conectar pessoas aos lugares certos.</p>
+          <p>Hoje, somos referência em atendimento consultivo, unindo tecnologia e cuidado humano em cada etapa da negociação.</p>
+
+          <div class="counters-grid">
+            <div class="counter-item"><strong data-counter="15">0</strong><span>Anos de experiência</span></div>
+            <div class="counter-item"><strong data-counter="3400">0</strong><span>Imóveis vendidos</span></div>
+            <div class="counter-item"><strong data-counter="8200">0</strong><span>Clientes atendidos</span></div>
+            <div class="counter-item"><strong data-counter="42">0</strong><span>Corretores</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Nossos valores</span>
+          <h2 class="section-title">O que guia o nosso trabalho</h2>
+        </div>
+        <div class="values-grid">
+          <div class="diff-card reveal" data-delay="1">
+            <div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+            <h3>Transparência</h3>
+            <p>Informação clara em cada etapa da negociação, sem letras miúdas.</p>
+          </div>
+          <div class="diff-card reveal" data-delay="2">
+            <div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+            <h3>Cuidado com pessoas</h3>
+            <p>Cada cliente é único, e o atendimento reflete isso.</p>
+          </div>
+          <div class="diff-card reveal" data-delay="3">
+            <div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></div>
+            <h3>Excelência</h3>
+            <p>Buscamos sempre o melhor resultado para quem confia em nós.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="corretores">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Nossa equipe</span>
+          <h2 class="section-title">Corretores especialistas</h2>
+        </div>
+        <div class="agents-grid" data-agents-list-full></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0; padding-top: var(--space-md);">
+        <span>© <span data-current-year>2026</span> Vívere Imóveis. Todos os direitos reservados.</span>
+        <a href="../index.html">Voltar para a página inicial</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="whatsapp-float" data-whatsapp-link aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-1 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5C10 9 9.4 7.6 9.1 7c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4-.1-.1-.3-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg>
+  </a>
+  <button class="back-to-top" data-back-to-top aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="../config/config.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/toast.js"></script>
+  <script src="../js/favorites.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/menu.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const wrap = document.querySelector('[data-agents-list-full]');
+      const { data } = await SupabaseAPI.getAgents();
+      if (!data || !data.length) { wrap.innerHTML = '<p style="color:var(--color-gray);">Nenhum corretor cadastrado no momento.</p>'; return; }
+
+      wrap.innerHTML = data.map((agent, i) => `
+        <div class="agent-card reveal" data-delay="${(i % 6) + 1}">
+          <div class="agent-media"><img src="${agent.photo}" alt="${Utils.escapeHtml(agent.name)}" loading="lazy" /></div>
+          <div class="agent-body">
+            <h3>${Utils.escapeHtml(agent.name)}</h3>
+            <span>${Utils.escapeHtml(agent.specialty || '')}</span>
+            <div class="agent-social">
+              <a href="${Utils.buildWhatsAppUrl(agent.phone, 'Olá ' + agent.name + ', vi seu perfil no site.')}" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg></a>
+              <a href="${agent.instagram || '#'}" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      Animations.observe(wrap.querySelectorAll('.reveal'));
+    });
+  </script>
+</body>
+</html>

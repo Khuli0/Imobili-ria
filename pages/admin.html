@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel administrativo | Vívere Imóveis</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="../assets/logo/favicon.png" />
+
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+
+  <style>
+    body { background: var(--color-light-gray); }
+
+    .admin-shell { display: flex; min-height: 100vh; }
+
+    .admin-sidebar {
+      width: 240px;
+      flex-shrink: 0;
+      background: var(--color-white);
+      border-right: 1px solid var(--color-border);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .admin-sidebar .logo { margin-bottom: var(--space-lg); color: var(--color-text); }
+    .admin-nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .admin-nav button {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 14px; border-radius: var(--radius-sm);
+      font-size: var(--fs-sm); font-weight: var(--fw-medium);
+      color: var(--color-gray); text-align: left; width: 100%;
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+    .admin-nav button svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .admin-nav button:hover { background: var(--color-light-gray); color: var(--color-text); }
+    .admin-nav button.is-active { background: rgba(30,142,62,0.08); color: var(--color-primary); }
+    .admin-sidebar-footer { border-top: 1px solid var(--color-border); padding-top: var(--space-sm); display:flex; flex-direction:column; gap:6px; }
+    .admin-sidebar-footer a, .admin-sidebar-footer button { font-size: var(--fs-sm); color: var(--color-gray); text-align:left; padding: 8px 4px; }
+    .admin-sidebar-footer button:hover, .admin-sidebar-footer a:hover { color: var(--color-text); }
+
+    .admin-hamburger { display: none; width: 40px; height: 40px; border-radius: 50%; align-items: center; justify-content: center; background: var(--color-light-gray); flex-direction: column; gap: 5px; margin-left: auto; flex-shrink: 0; }
+    .admin-hamburger span { display: block; width: 18px; height: 2px; background: var(--color-text); border-radius: 2px; transition: transform var(--transition-fast), opacity var(--transition-fast); }
+    .admin-hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .admin-hamburger.is-open span:nth-child(2) { opacity: 0; }
+    .admin-hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .admin-main { flex: 1; min-width: 0; padding: var(--space-lg); }
+    .admin-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-lg); flex-wrap: wrap; gap: var(--space-sm); }
+    .admin-topbar h1 { font-size: var(--fs-xl); }
+    .admin-user { font-size: var(--fs-xs); color: var(--color-gray); }
+
+    .admin-panel { display: none; }
+    .admin-panel.is-active { display: block; }
+
+    .admin-card { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+    .admin-card-head { display: flex; align-items: center; justify-content: space-between; padding: var(--space-md); border-bottom: 1px solid var(--color-border); gap: var(--space-sm); flex-wrap: wrap; }
+    .admin-card-head h2 { font-size: var(--fs-md); }
+
+    /* Lista em formato de cartão — substitui a tabela, sem scroll lateral em nenhuma tela */
+    .admin-list-item { display: flex; align-items: center; gap: 12px; padding: 12px var(--space-md); border-top: 1px solid var(--color-border); transition: background var(--transition-fast); }
+    .admin-list-item:first-child { border-top: none; }
+    .admin-list-item:hover { background: rgba(30,142,62,0.03); }
+    .admin-thumb { width: 48px; height: 48px; border-radius: var(--radius-sm); object-fit: cover; background: var(--color-light-gray); flex-shrink: 0; }
+    .admin-list-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .admin-list-title { font-size: var(--fs-sm); font-weight: var(--fw-medium); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .admin-list-meta { font-size: var(--fs-xs); color: var(--color-gray); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .admin-list-meta .dot::before { content: '·'; margin-right: 6px; color: var(--color-border); }
+    .admin-badge { display:inline-block; font-size: var(--fs-xs); font-weight: var(--fw-medium); padding: 3px 10px; border-radius: var(--radius-full); background: rgba(30,142,62,0.08); color: var(--color-primary); }
+    .admin-row-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .admin-row-actions button { width: 38px; height: 38px; border-radius: var(--radius-sm); display:flex; align-items:center; justify-content:center; color: var(--color-gray); transition: background var(--transition-fast), color var(--transition-fast); }
+    .admin-row-actions button svg { width: 17px; height: 17px; }
+    .admin-row-actions button:hover { background: var(--color-light-gray); color: var(--color-text); }
+    .admin-row-actions button.is-danger:hover { background: #FDEEEE; color: #D64545; }
+    .admin-empty { padding: var(--space-xl); text-align: center; color: var(--color-gray); font-size: var(--fs-sm); }
+
+    @media (max-width: 560px) {
+      .admin-list-item { align-items: flex-start; }
+      .admin-thumb { width: 40px; height: 40px; }
+      .admin-row-actions { flex-direction: column; }
+    }
+
+    /* Modal de formulário (reaproveita estrutura de .modal-overlay do style.css) */
+    .admin-form-overlay { position: fixed; inset: 0; background: rgba(15,23,20,.6); z-index: var(--z-modal); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition: opacity var(--transition-base); padding: var(--space-md); }
+    .admin-form-overlay.is-open { opacity:1; pointer-events:auto; }
+    .admin-form-box { background: var(--color-white); border-radius: var(--radius-lg); width:100%; max-width: 800px; max-height: 88vh; overflow-y:auto; padding: var(--space-lg); transform: scale(.96); transition: transform var(--transition-base); }
+    .admin-form-overlay.is-open .admin-form-box { transform: scale(1); }
+    .admin-form-box h2 { font-size: var(--fs-md); margin-bottom: var(--space-md); }
+    .form-group { margin-bottom: var(--space-sm); display:flex; flex-direction:column; gap:6px; }
+    .form-group label { font-size: var(--fs-xs); font-weight: var(--fw-medium); color: var(--color-gray); }
+    .form-group input, .form-group select, .form-group textarea { background: var(--color-light-gray); border-radius: var(--radius-sm); padding: 11px 14px; font-size: var(--fs-sm); }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
+    .form-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); }
+    .form-checkbox { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); }
+    .form-checkbox input { width: auto; }
+    .admin-form-actions { display: flex; gap: 10px; margin-top: var(--space-md); }
+
+    /* Upload de imagens */
+    .upload-box { display: flex; align-items: center; gap: var(--space-sm); }
+    .upload-preview { width: 64px; height: 64px; border-radius: var(--radius-sm); object-fit: cover; background: var(--color-light-gray); flex-shrink: 0; }
+    .upload-preview.is-empty { display: flex; align-items: center; justify-content: center; color: var(--color-gray); }
+    .upload-preview.is-empty svg { width: 22px; height: 22px; }
+    .upload-btn-label { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: var(--radius-sm); background: var(--color-light-gray); font-size: var(--fs-xs); font-weight: var(--fw-medium); cursor: pointer; transition: background var(--transition-fast); }
+    .upload-btn-label:hover { background: #eceff1; }
+    .upload-btn-label svg { width: 16px; height: 16px; }
+    .upload-btn-label input[type="file"] { display: none; }
+    .upload-status { font-size: var(--fs-xs); color: var(--color-gray); }
+
+    .upload-gallery { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .upload-gallery-item { position: relative; width: 84px; height: 84px; border-radius: var(--radius-sm); overflow: hidden; background: var(--color-light-gray); }
+    .upload-gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+    .upload-gallery-item .upload-cover-tag { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(30,142,62,0.9); color: #fff; font-size: 9px; text-align: center; padding: 2px 0; font-weight: var(--fw-medium); }
+    .upload-gallery-remove { position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; background: rgba(15,23,20,0.7); color: #fff; display: flex; align-items: center; justify-content: center; }
+    .upload-gallery-remove svg { width: 11px; height: 11px; }
+    .upload-gallery-add { width: 84px; height: 84px; border-radius: var(--radius-sm); border: 1.5px dashed var(--color-border); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--color-gray); font-size: 10px; cursor: pointer; transition: border-color var(--transition-fast), color var(--transition-fast); text-align:center; }
+    .upload-gallery-add:hover { border-color: var(--color-primary); color: var(--color-primary); }
+    .upload-gallery-add svg { width: 20px; height: 20px; }
+    .upload-gallery-add input[type="file"] { display: none; }
+
+    @media (max-width: 900px) {
+      .admin-shell { flex-direction: column; }
+      .admin-sidebar { width: 100%; height: auto; position: relative; flex-wrap: wrap; align-items: center; overflow: visible; }
+      .admin-sidebar .logo { margin-bottom: 0; margin-right: auto; }
+      .admin-hamburger { display: flex; }
+      .admin-sidebar-panel { display: none; width: 100%; flex-direction: column; margin-top: var(--space-sm); padding-top: var(--space-sm); border-top: 1px solid var(--color-border); }
+      .admin-sidebar-panel.is-open { display: flex; }
+      .admin-nav { flex-direction: column; }
+      .admin-nav button { white-space: normal; }
+      .admin-sidebar-footer { border-top: 1px solid var(--color-border); flex-direction: column; align-items: flex-start; margin-left: 0; margin-top: var(--space-sm); padding-top: var(--space-sm); white-space: normal; }
+      .admin-main { padding: var(--space-md); }
+    }
+
+    @media (max-width: 640px) {
+      .form-row-2, .form-row-3 { grid-template-columns: 1fr; }
+      .admin-form-box { padding: var(--space-md); max-height: 92vh; }
+      .admin-topbar { align-items: flex-start; }
+      .admin-topbar h1 { font-size: var(--fs-lg); }
+      .upload-box { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-shell">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="admin-sidebar">
+      <a href="../index.html" class="logo">
+        <span class="logo-mark">
+          <img src="../assets/logo/logo.png" alt="Vívere Imóveis" />
+        </span>
+        <span data-company-name>Vívere Imóveis</span>
+      </a>
+
+      <button class="admin-hamburger" data-admin-menu-toggle aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="admin-sidebar-panel" data-admin-sidebar-panel>
+        <nav class="admin-nav">
+          <button data-tab-btn="properties" class="is-active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg> Imóveis
+          </button>
+          <button data-tab-btn="agents">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> Corretores
+          </button>
+          <button data-tab-btn="testimonials">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Depoimentos
+          </button>
+          <button data-tab-btn="settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg> Configurações
+          </button>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+          <span class="admin-user" data-admin-email>—</span>
+          <a href="../index.html">↗ Ver site</a>
+          <button data-logout-btn>⎋ Sair</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <main class="admin-main">
+
+      <!-- ---------------- IMÓVEIS ---------------- -->
+      <section class="admin-panel is-active" data-tab-panel="properties">
+        <div class="admin-topbar">
+          <h1>Imóveis</h1>
+          <button class="btn btn-primary btn-sm" data-open-property-form>+ Novo imóvel</button>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-head"><h2>Todos os imóveis</h2></div>
+          <div data-properties-table><div class="admin-empty">Carregando...</div></div>
+        </div>
+      </section>
+
+      <!-- ---------------- CORRETORES ---------------- -->
+      <section class="admin-panel" data-tab-panel="agents">
+        <div class="admin-topbar">
+          <h1>Corretores</h1>
+          <button class="btn btn-primary btn-sm" data-open-agent-form>+ Novo corretor</button>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-head"><h2>Equipe</h2></div>
+          <div data-agents-table><div class="admin-empty">Carregando...</div></div>
+        </div>
+      </section>
+
+      <!-- ---------------- DEPOIMENTOS ---------------- -->
+      <section class="admin-panel" data-tab-panel="testimonials">
+        <div class="admin-topbar">
+          <h1>Depoimentos</h1>
+          <button class="btn btn-primary btn-sm" data-open-testimonial-form>+ Novo depoimento</button>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-head"><h2>Depoimentos de clientes</h2></div>
+          <div data-testimonials-table><div class="admin-empty">Carregando...</div></div>
+        </div>
+      </section>
+
+      <!-- ---------------- CONFIGURAÇÕES ---------------- -->
+      <section class="admin-panel" data-tab-panel="settings">
+        <div class="admin-topbar"><h1>Configurações</h1></div>
+        <div class="admin-card">
+          <div class="admin-card-head"><h2>Dados da empresa</h2></div>
+          <form style="padding: var(--space-md);" data-settings-form>
+            <div class="form-row-2">
+              <div class="form-group"><label>Nome da empresa</label><input type="text" name="company_name" required /></div>
+              <div class="form-group"><label>Telefone</label><input type="text" name="phone" /></div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group"><label>E-mail</label><input type="email" name="email" /></div>
+              <div class="form-group"><label>WhatsApp (só números, com DDI)</label><input type="text" name="whatsapp" placeholder="5511999999999" /></div>
+            </div>
+            <div class="form-group"><label>Endereço</label><input type="text" name="address" /></div>
+            <div class="form-row-3">
+              <div class="form-group"><label>Instagram (URL)</label><input type="text" name="instagram" /></div>
+              <div class="form-group"><label>Facebook (URL)</label><input type="text" name="facebook" /></div>
+              <div class="form-group"><label>YouTube (URL)</label><input type="text" name="youtube" /></div>
+            </div>
+            <div class="form-group">
+              <label>Logo</label>
+              <div class="upload-box">
+                <img class="upload-preview is-empty" data-upload-preview="settingsLogo" />
+                <label class="upload-btn-label">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+                  Enviar logo
+                  <input type="file" accept="image/*" data-upload-input="settingsLogo" />
+                </label>
+                <span class="upload-status" data-upload-status="settingsLogo"></span>
+              </div>
+              <input type="hidden" name="logo" data-upload-hidden="settingsLogo" />
+            </div>
+            <button type="submit" class="btn btn-primary">Salvar configurações</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============ MODAL: IMÓVEL ============ -->
+  <div class="admin-form-overlay" data-property-form-overlay>
+    <div class="admin-form-box">
+      <h2 data-property-form-title>Novo imóvel</h2>
+      <form data-property-form>
+        <input type="hidden" name="id" />
+        <div class="form-group"><label>Título</label><input type="text" name="title" required /></div>
+        <div class="form-group"><label>Descrição</label><textarea name="description"></textarea></div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Preço (R$)</label><input type="number" name="price" step="0.01" required /></div>
+          <div class="form-group"><label>Área (m²)</label><input type="number" name="area" step="0.01" required /></div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Cidade</label><input type="text" name="city" required /></div>
+          <div class="form-group"><label>Estado (UF)</label><input type="text" name="state" maxlength="2" required /></div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Tipo</label>
+            <select name="type" required>
+              <option value="casa">Casa</option>
+              <option value="apartamento">Apartamento</option>
+              <option value="cobertura">Cobertura</option>
+              <option value="terreno">Terreno</option>
+              <option value="comercial">Comercial</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Finalidade</label>
+            <select name="purpose" required>
+              <option value="venda">Venda</option>
+              <option value="aluguel">Aluguel</option>
+              <option value="lancamento">Lançamento</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group"><label>Quartos</label><input type="number" name="bedrooms" min="0" value="0" /></div>
+          <div class="form-group"><label>Banheiros</label><input type="number" name="bathrooms" min="0" value="0" /></div>
+          <div class="form-group"><label>Vagas</label><input type="number" name="garage" min="0" value="0" /></div>
+        </div>
+        <div class="form-group">
+          <label>Corretor responsável</label>
+          <select name="agent_id" data-agent-select><option value="">Nenhum</option></select>
+        </div>
+        <div class="form-group">
+          <label>Fotos do imóvel (a primeira é a capa)</label>
+          <div class="upload-gallery" data-property-gallery></div>
+          <label class="upload-gallery-add">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+            Adicionar foto
+            <input type="file" accept="image/*" multiple data-property-images-input />
+          </label>
+          <span class="upload-status" data-property-upload-status></span>
+        </div>
+        <label class="form-checkbox"><input type="checkbox" name="featured" /> Exibir em "Imóveis em destaque"</label>
+
+        <div class="admin-form-actions">
+          <button type="submit" class="btn btn-primary">Salvar</button>
+          <button type="button" class="btn btn-ghost" data-close-property-form>Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: CORRETOR ============ -->
+  <div class="admin-form-overlay" data-agent-form-overlay>
+    <div class="admin-form-box">
+      <h2 data-agent-form-title>Novo corretor</h2>
+      <form data-agent-form>
+        <input type="hidden" name="id" />
+        <div class="form-group"><label>Nome</label><input type="text" name="name" required /></div>
+        <div class="form-group">
+          <label>Foto</label>
+          <div class="upload-box">
+            <img class="upload-preview is-empty" data-upload-preview="agentPhoto" />
+            <label class="upload-btn-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+              Enviar foto
+              <input type="file" accept="image/*" data-upload-input="agentPhoto" />
+            </label>
+            <span class="upload-status" data-upload-status="agentPhoto"></span>
+          </div>
+          <input type="hidden" name="photo" data-upload-hidden="agentPhoto" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Telefone (com DDI, só números)</label><input type="text" name="phone" placeholder="5511988887777" required /></div>
+          <div class="form-group"><label>E-mail</label><input type="email" name="email" /></div>
+        </div>
+        <div class="form-group"><label>Instagram (URL)</label><input type="text" name="instagram" /></div>
+        <div class="form-group"><label>Especialidade</label><input type="text" name="specialty" /></div>
+        <div class="admin-form-actions">
+          <button type="submit" class="btn btn-primary">Salvar</button>
+          <button type="button" class="btn btn-ghost" data-close-agent-form>Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: DEPOIMENTO ============ -->
+  <div class="admin-form-overlay" data-testimonial-form-overlay>
+    <div class="admin-form-box">
+      <h2 data-testimonial-form-title>Novo depoimento</h2>
+      <form data-testimonial-form>
+        <input type="hidden" name="id" />
+        <div class="form-group"><label>Nome do cliente</label><input type="text" name="client" required /></div>
+        <div class="form-group">
+          <label>Foto</label>
+          <div class="upload-box">
+            <img class="upload-preview is-empty" data-upload-preview="testimonialPhoto" />
+            <label class="upload-btn-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+              Enviar foto
+              <input type="file" accept="image/*" data-upload-input="testimonialPhoto" />
+            </label>
+            <span class="upload-status" data-upload-status="testimonialPhoto"></span>
+          </div>
+          <input type="hidden" name="photo" data-upload-hidden="testimonialPhoto" />
+        </div>
+        <div class="form-group">
+          <label>Nota</label>
+          <select name="rating" required>
+            <option value="5">5 estrelas</option>
+            <option value="4">4 estrelas</option>
+            <option value="3">3 estrelas</option>
+            <option value="2">2 estrelas</option>
+            <option value="1">1 estrela</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Comentário</label><textarea name="comment" required></textarea></div>
+        <div class="admin-form-actions">
+          <button type="submit" class="btn btn-primary">Salvar</button>
+          <button type="button" class="btn btn-ghost" data-close-testimonial-form>Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="../config/config.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/toast.js"></script>
+
+  <script>
+    /**
+     * admin.js (inline)
+     * Lógica do painel administrativo: navegação por abas, CRUD completo
+     * de imóveis, corretores, depoimentos e configurações da empresa.
+     */
+    (async function () {
+      const session = await Auth.requireAuth();
+      if (!session) return;
+
+      document.querySelector('[data-admin-email]').textContent = session.user.email;
+      document.querySelector('[data-logout-btn]').addEventListener('click', Auth.logout);
+
+      /* ---------------- Navegação entre abas ---------------- */
+      const tabButtons = document.querySelectorAll('[data-tab-btn]');
+      const panels = document.querySelectorAll('[data-tab-panel]');
+      const adminHamburger = document.querySelector('[data-admin-menu-toggle]');
+      const adminSidebarPanel = document.querySelector('[data-admin-sidebar-panel]');
+
+      if (adminHamburger && adminSidebarPanel) {
+        adminHamburger.addEventListener('click', () => {
+          adminHamburger.classList.toggle('is-open');
+          adminSidebarPanel.classList.toggle('is-open');
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-tab-btn');
+          tabButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
+          panels.forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-tab-panel') === tab));
+          adminHamburger?.classList.remove('is-open');
+          adminSidebarPanel?.classList.remove('is-open');
+        });
+      });
+
+      /* ---------------- Helpers de modal genérico ---------------- */
+      function setupModal(overlaySelector, closeSelector) {
+        const overlay = document.querySelector(overlaySelector);
+        const open = () => { overlay.classList.add('is-open'); document.body.style.overflow = 'hidden'; };
+        const close = () => { overlay.classList.remove('is-open'); document.body.style.overflow = ''; };
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+        overlay.querySelector(closeSelector).addEventListener('click', close);
+        return { open, close };
+      }
+
+      /* ---------------- Upload de imagem única (foto de corretor, depoimento, logo) ---------------- */
+      function bindSingleImageUpload(key, folder) {
+        const input = document.querySelector(`[data-upload-input="${key}"]`);
+        const hidden = document.querySelector(`[data-upload-hidden="${key}"]`);
+        const preview = document.querySelector(`[data-upload-preview="${key}"]`);
+        const status = document.querySelector(`[data-upload-status="${key}"]`);
+
+        function setValue(url) {
+          hidden.value = url || '';
+          if (url) {
+            preview.src = url;
+            preview.classList.remove('is-empty');
+          } else {
+            preview.removeAttribute('src');
+            preview.classList.add('is-empty');
+          }
+        }
+
+        input.addEventListener('change', async () => {
+          const file = input.files[0];
+          if (!file) return;
+
+          status.textContent = 'Enviando...';
+          const { data: url, error } = await SupabaseAPI.uploadImage(file, folder);
+          input.value = '';
+
+          if (error || !url) {
+            status.textContent = '';
+            Toast.error('Erro ao enviar a imagem. Verifique se o bucket "uploads" foi criado no Supabase.');
+            return;
+          }
+
+          setValue(url);
+          status.textContent = 'Enviado ✓';
+          setTimeout(() => { status.textContent = ''; }, 2000);
+        });
+
+        return { setValue };
+      }
+
+      const agentPhotoUpload = bindSingleImageUpload('agentPhoto', 'agents');
+      const testimonialPhotoUpload = bindSingleImageUpload('testimonialPhoto', 'testimonials');
+      const settingsLogoUpload = bindSingleImageUpload('settingsLogo', 'settings');
+
+      /* =========================================================
+         IMÓVEIS
+      ========================================================= */
+      const propertyModal = setupModal('[data-property-form-overlay]', '[data-close-property-form]');
+      const propertyForm = document.querySelector('[data-property-form]');
+      const propertyFormTitle = document.querySelector('[data-property-form-title]');
+      const propertiesTable = document.querySelector('[data-properties-table]');
+      const agentSelect = document.querySelector('[data-agent-select]');
+      const propertyGallery = document.querySelector('[data-property-gallery]');
+      const propertyImagesInput = document.querySelector('[data-property-images-input]');
+      const propertyUploadStatus = document.querySelector('[data-property-upload-status]');
+
+      let agentsCache = [];
+      let propertiesCache = [];
+      let propertyImageUrls = [];
+
+      function renderPropertyGallery() {
+        propertyGallery.innerHTML = propertyImageUrls.map((url, i) => `
+          <div class="upload-gallery-item">
+            <img src="${url}" alt="Foto ${i + 1}" />
+            ${i === 0 ? '<span class="upload-cover-tag">Capa</span>' : ''}
+            <button type="button" class="upload-gallery-remove" data-remove-image="${i}" aria-label="Remover foto">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+        `).join('');
+
+        propertyGallery.querySelectorAll('[data-remove-image]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            propertyImageUrls.splice(parseInt(btn.getAttribute('data-remove-image'), 10), 1);
+            renderPropertyGallery();
+          });
+        });
+      }
+
+      propertyImagesInput.addEventListener('change', async () => {
+        const files = Array.from(propertyImagesInput.files);
+        if (!files.length) return;
+
+        propertyUploadStatus.textContent = `Enviando ${files.length} foto(s)...`;
+
+        for (const file of files) {
+          const { data: url, error } = await SupabaseAPI.uploadImage(file, 'properties');
+          if (error || !url) {
+            Toast.error('Erro ao enviar uma das imagens.');
+            continue;
+          }
+          propertyImageUrls.push(url);
+          renderPropertyGallery();
+        }
+
+        propertyImagesInput.value = '';
+        propertyUploadStatus.textContent = '';
+      });
+
+      function money(v) { return Utils.formatCurrency(v); }
+
+      async function loadProperties() {
+        const { data, error } = await SupabaseAPI.adminGetAllProperties();
+        if (error || !data) {
+          propertiesTable.innerHTML = `<div class="admin-empty">Erro ao carregar imóveis.</div>`;
+          return;
+        }
+        propertiesCache = data;
+        renderPropertiesTable();
+      }
+
+      function renderPropertiesTable() {
+        if (!propertiesCache.length) {
+          propertiesTable.innerHTML = `<div class="admin-empty">Nenhum imóvel cadastrado ainda.</div>`;
+          return;
+        }
+        propertiesTable.innerHTML = propertiesCache.map((p) => {
+          const thumb = Utils.getPrimaryImage(p);
+          return `
+          <div class="admin-list-item">
+            <img class="admin-thumb" src="${thumb}" alt="" />
+            <div class="admin-list-info" data-edit-property-trigger="${p.id}" style="cursor:pointer;">
+              <span class="admin-list-title">${Utils.escapeHtml(p.title)}</span>
+              <span class="admin-list-meta">
+                <span>${Utils.escapeHtml(p.city)}/${Utils.escapeHtml(p.state)}</span>
+                <span class="dot"></span><span>${Utils.translateType(p.type)} · ${Utils.translatePurpose(p.purpose)}</span>
+                <span class="dot"></span><span>${money(p.price)}</span>
+                ${p.featured ? '<span class="admin-badge">Destaque</span>' : ''}
+              </span>
+            </div>
+            <div class="admin-row-actions">
+              <button data-edit-property="${p.id}" aria-label="Editar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+              <button class="is-danger" data-delete-property="${p.id}" aria-label="Excluir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+            </div>
+          </div>
+        `; }).join('');
+
+        propertiesTable.querySelectorAll('[data-edit-property]').forEach((btn) => {
+          btn.addEventListener('click', () => openPropertyForm(btn.getAttribute('data-edit-property')));
+        });
+        propertiesTable.querySelectorAll('[data-edit-property-trigger]').forEach((el) => {
+          el.addEventListener('click', () => openPropertyForm(el.getAttribute('data-edit-property-trigger')));
+        });
+        propertiesTable.querySelectorAll('[data-delete-property]').forEach((btn) => {
+          btn.addEventListener('click', (e) => { e.stopPropagation(); deleteProperty(btn.getAttribute('data-delete-property')); });
+        });
+      }
+
+      function fillAgentSelect() {
+        agentSelect.innerHTML = '<option value="">Nenhum</option>' +
+          agentsCache.map((a) => `<option value="${a.id}">${Utils.escapeHtml(a.name)}</option>`).join('');
+      }
+
+      function openPropertyForm(id) {
+        propertyForm.reset();
+        fillAgentSelect();
+
+        if (id) {
+          const p = propertiesCache.find((item) => item.id === id);
+          if (!p) return;
+          propertyFormTitle.textContent = 'Editar imóvel';
+          propertyForm.id.value = p.id;
+          propertyForm.title.value = p.title;
+          propertyForm.description.value = p.description || '';
+          propertyForm.price.value = p.price;
+          propertyForm.area.value = p.area;
+          propertyForm.city.value = p.city;
+          propertyForm.state.value = p.state;
+          propertyForm.type.value = p.type;
+          propertyForm.purpose.value = p.purpose;
+          propertyForm.bedrooms.value = p.bedrooms;
+          propertyForm.bathrooms.value = p.bathrooms;
+          propertyForm.garage.value = p.garage;
+          propertyForm.agent_id.value = p.agent_id || '';
+          propertyForm.featured.checked = !!p.featured;
+          propertyImageUrls = (p.property_images || []).sort((a, b) => a.order - b.order).map((i) => i.image_url);
+        } else {
+          propertyFormTitle.textContent = 'Novo imóvel';
+          propertyForm.id.value = '';
+          propertyImageUrls = [];
+        }
+        renderPropertyGallery();
+        propertyModal.open();
+      }
+
+      document.querySelector('[data-open-property-form]').addEventListener('click', () => openPropertyForm(null));
+
+      propertyForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(propertyForm);
+        const id = fd.get('id');
+
+        const payload = {
+          title: fd.get('title'),
+          description: fd.get('description'),
+          price: parseFloat(fd.get('price')),
+          area: parseFloat(fd.get('area')),
+          city: fd.get('city'),
+          state: fd.get('state').toUpperCase(),
+          type: fd.get('type'),
+          purpose: fd.get('purpose'),
+          bedrooms: parseInt(fd.get('bedrooms') || 0, 10),
+          bathrooms: parseInt(fd.get('bathrooms') || 0, 10),
+          garage: parseInt(fd.get('garage') || 0, 10),
+          agent_id: fd.get('agent_id') || null,
+          featured: fd.get('featured') === 'on'
+        };
+
+        let result;
+        if (id) {
+          result = await SupabaseAPI.updateProperty(id, payload);
+        } else {
+          result = await SupabaseAPI.createProperty(payload);
+        }
+
+        if (result.error || !result.data) {
+          Toast.error('Erro ao salvar imóvel. Verifique os campos e tente novamente.');
+          return;
+        }
+
+        await SupabaseAPI.replacePropertyImages(result.data.id, propertyImageUrls);
+
+        Toast.success('Imóvel salvo com sucesso!');
+        propertyModal.close();
+        loadProperties();
+      });
+
+      async function deleteProperty(id) {
+        if (!confirm('Tem certeza que deseja excluir este imóvel? Essa ação não pode ser desfeita.')) return;
+        const { error } = await SupabaseAPI.deleteProperty(id);
+        if (error) { Toast.error('Erro ao excluir imóvel.'); return; }
+        Toast.success('Imóvel excluído.');
+        loadProperties();
+      }
+
+      /* =========================================================
+         CORRETORES
+      ========================================================= */
+      const agentModal = setupModal('[data-agent-form-overlay]', '[data-close-agent-form]');
+      const agentForm = document.querySelector('[data-agent-form]');
+      const agentFormTitle = document.querySelector('[data-agent-form-title]');
+      const agentsTable = document.querySelector('[data-agents-table]');
+
+      async function loadAgents() {
+        const { data, error } = await SupabaseAPI.getAgents();
+        if (error || !data) {
+          agentsTable.innerHTML = `<div class="admin-empty">Erro ao carregar corretores.</div>`;
+          return;
+        }
+        agentsCache = data;
+        fillAgentSelect();
+        renderAgentsTable();
+      }
+
+      function renderAgentsTable() {
+        if (!agentsCache.length) {
+          agentsTable.innerHTML = `<div class="admin-empty">Nenhum corretor cadastrado ainda.</div>`;
+          return;
+        }
+        agentsTable.innerHTML = agentsCache.map((a) => `
+          <div class="admin-list-item">
+            <img class="admin-thumb" src="${a.photo || ''}" alt="${Utils.escapeHtml(a.name)}" />
+            <div class="admin-list-info" data-edit-agent-trigger="${a.id}" style="cursor:pointer;">
+              <span class="admin-list-title">${Utils.escapeHtml(a.name)}</span>
+              <span class="admin-list-meta">
+                <span>${Utils.escapeHtml(a.specialty || 'Sem especialidade')}</span>
+                <span class="dot"></span><span>${Utils.escapeHtml(a.phone || '—')}</span>
+              </span>
+            </div>
+            <div class="admin-row-actions">
+              <button data-edit-agent="${a.id}" aria-label="Editar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+              <button class="is-danger" data-delete-agent="${a.id}" aria-label="Excluir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+            </div>
+          </div>
+        `).join('');
+
+        agentsTable.querySelectorAll('[data-edit-agent]').forEach((btn) => {
+          btn.addEventListener('click', () => openAgentForm(btn.getAttribute('data-edit-agent')));
+        });
+        agentsTable.querySelectorAll('[data-edit-agent-trigger]').forEach((el) => {
+          el.addEventListener('click', () => openAgentForm(el.getAttribute('data-edit-agent-trigger')));
+        });
+        agentsTable.querySelectorAll('[data-delete-agent]').forEach((btn) => {
+          btn.addEventListener('click', (e) => { e.stopPropagation(); deleteAgent(btn.getAttribute('data-delete-agent')); });
+        });
+      }
+
+      function openAgentForm(id) {
+        agentForm.reset();
+        if (id) {
+          const a = agentsCache.find((item) => item.id === id);
+          if (!a) return;
+          agentFormTitle.textContent = 'Editar corretor';
+          agentForm.id.value = a.id;
+          agentForm.name.value = a.name;
+          agentPhotoUpload.setValue(a.photo || '');
+          agentForm.phone.value = a.phone || '';
+          agentForm.email.value = a.email || '';
+          agentForm.instagram.value = a.instagram || '';
+          agentForm.specialty.value = a.specialty || '';
+        } else {
+          agentFormTitle.textContent = 'Novo corretor';
+          agentForm.id.value = '';
+          agentPhotoUpload.setValue('');
+        }
+        agentModal.open();
+      }
+
+      document.querySelector('[data-open-agent-form]').addEventListener('click', () => openAgentForm(null));
+
+      agentForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(agentForm);
+        const id = fd.get('id');
+        const payload = {
+          name: fd.get('name'),
+          photo: fd.get('photo'),
+          phone: fd.get('phone'),
+          email: fd.get('email'),
+          instagram: fd.get('instagram'),
+          specialty: fd.get('specialty')
+        };
+
+        const result = id ? await SupabaseAPI.updateAgent(id, payload) : await SupabaseAPI.createAgent(payload);
+        if (result.error) { Toast.error('Erro ao salvar corretor.'); return; }
+
+        Toast.success('Corretor salvo com sucesso!');
+        agentModal.close();
+        loadAgents();
+      });
+
+      async function deleteAgent(id) {
+        if (!confirm('Excluir este corretor? Imóveis vinculados a ele ficarão sem corretor responsável.')) return;
+        const { error } = await SupabaseAPI.deleteAgent(id);
+        if (error) { Toast.error('Erro ao excluir corretor.'); return; }
+        Toast.success('Corretor excluído.');
+        loadAgents();
+        loadProperties();
+      }
+
+      /* =========================================================
+         DEPOIMENTOS
+      ========================================================= */
+      const testimonialModal = setupModal('[data-testimonial-form-overlay]', '[data-close-testimonial-form]');
+      const testimonialForm = document.querySelector('[data-testimonial-form]');
+      const testimonialFormTitle = document.querySelector('[data-testimonial-form-title]');
+      const testimonialsTable = document.querySelector('[data-testimonials-table]');
+      let testimonialsCache = [];
+
+      async function loadTestimonials() {
+        const { data, error } = await SupabaseAPI.getTestimonials();
+        if (error || !data) {
+          testimonialsTable.innerHTML = `<div class="admin-empty">Erro ao carregar depoimentos.</div>`;
+          return;
+        }
+        testimonialsCache = data;
+        renderTestimonialsTable();
+      }
+
+      function renderTestimonialsTable() {
+        if (!testimonialsCache.length) {
+          testimonialsTable.innerHTML = `<div class="admin-empty">Nenhum depoimento cadastrado ainda.</div>`;
+          return;
+        }
+        testimonialsTable.innerHTML = testimonialsCache.map((t) => `
+          <div class="admin-list-item">
+            <img class="admin-thumb" src="${t.photo || ''}" alt="${Utils.escapeHtml(t.client)}" />
+            <div class="admin-list-info" data-edit-testimonial-trigger="${t.id}" style="cursor:pointer;">
+              <span class="admin-list-title">${Utils.escapeHtml(t.client)} <span style="color:#F5A623;">${'★'.repeat(t.rating)}${'☆'.repeat(5 - t.rating)}</span></span>
+              <span class="admin-list-meta">${Utils.escapeHtml((t.comment || '').slice(0, 80))}${(t.comment || '').length > 80 ? '…' : ''}</span>
+            </div>
+            <div class="admin-row-actions">
+              <button data-edit-testimonial="${t.id}" aria-label="Editar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+              <button class="is-danger" data-delete-testimonial="${t.id}" aria-label="Excluir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+            </div>
+          </div>
+        `).join('');
+
+        testimonialsTable.querySelectorAll('[data-edit-testimonial]').forEach((btn) => {
+          btn.addEventListener('click', () => openTestimonialForm(btn.getAttribute('data-edit-testimonial')));
+        });
+        testimonialsTable.querySelectorAll('[data-edit-testimonial-trigger]').forEach((el) => {
+          el.addEventListener('click', () => openTestimonialForm(el.getAttribute('data-edit-testimonial-trigger')));
+        });
+        testimonialsTable.querySelectorAll('[data-delete-testimonial]').forEach((btn) => {
+          btn.addEventListener('click', (e) => { e.stopPropagation(); deleteTestimonial(btn.getAttribute('data-delete-testimonial')); });
+        });
+      }
+
+      function openTestimonialForm(id) {
+        testimonialForm.reset();
+        if (id) {
+          const t = testimonialsCache.find((item) => item.id === id);
+          if (!t) return;
+          testimonialFormTitle.textContent = 'Editar depoimento';
+          testimonialForm.id.value = t.id;
+          testimonialForm.client.value = t.client;
+          testimonialPhotoUpload.setValue(t.photo || '');
+          testimonialForm.rating.value = t.rating;
+          testimonialForm.comment.value = t.comment;
+        } else {
+          testimonialFormTitle.textContent = 'Novo depoimento';
+          testimonialForm.id.value = '';
+          testimonialPhotoUpload.setValue('');
+        }
+        testimonialModal.open();
+      }
+
+      document.querySelector('[data-open-testimonial-form]').addEventListener('click', () => openTestimonialForm(null));
+
+      testimonialForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(testimonialForm);
+        const id = fd.get('id');
+        const payload = {
+          client: fd.get('client'),
+          photo: fd.get('photo'),
+          rating: parseInt(fd.get('rating'), 10),
+          comment: fd.get('comment')
+        };
+
+        const result = id ? await SupabaseAPI.updateTestimonial(id, payload) : await SupabaseAPI.createTestimonial(payload);
+        if (result.error) { Toast.error('Erro ao salvar depoimento.'); return; }
+
+        Toast.success('Depoimento salvo com sucesso!');
+        testimonialModal.close();
+        loadTestimonials();
+      });
+
+      async function deleteTestimonial(id) {
+        if (!confirm('Excluir este depoimento?')) return;
+        const { error } = await SupabaseAPI.deleteTestimonial(id);
+        if (error) { Toast.error('Erro ao excluir depoimento.'); return; }
+        Toast.success('Depoimento excluído.');
+        loadTestimonials();
+      }
+
+      /* =========================================================
+         CONFIGURAÇÕES
+      ========================================================= */
+      const settingsForm = document.querySelector('[data-settings-form]');
+
+      async function loadSettings() {
+        const { data } = await SupabaseAPI.getSettings();
+        if (!data) return;
+        Object.keys(data).forEach((key) => {
+          if (key === 'logo') { settingsLogoUpload.setValue(data.logo || ''); return; }
+          if (settingsForm[key]) settingsForm[key].value = data[key] || '';
+        });
+        settingsForm.dataset.recordId = data.id || '';
+      }
+
+      settingsForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(settingsForm);
+        const payload = Object.fromEntries(fd.entries());
+        if (settingsForm.dataset.recordId) payload.id = settingsForm.dataset.recordId;
+
+        const { error } = await SupabaseAPI.upsertSettings(payload);
+        if (error) { Toast.error('Erro ao salvar configurações.'); return; }
+        Toast.success('Configurações salvas com sucesso!');
+        loadSettings();
+      });
+
+      /* ---------------- Carga inicial ---------------- */
+      await loadAgents();
+      await loadProperties();
+      await loadTestimonials();
+      await loadSettings();
+    })();
+  </script>
+</body>
+</html>

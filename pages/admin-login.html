@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acesso administrativo | Vívere Imóveis</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="../assets/logo/favicon.png" />
+
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+
+  <style>
+    body { background: var(--color-light-gray); }
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .login-card .logo { justify-content: center; color: var(--color-text); margin-bottom: var(--space-md); }
+    .login-card h1 { font-size: var(--fs-lg); text-align: center; margin-bottom: 6px; }
+    .login-card p.sub { text-align: center; color: var(--color-gray); font-size: var(--fs-sm); margin-bottom: var(--space-lg); }
+    .form-group { margin-bottom: var(--space-sm); display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: var(--fs-xs); font-weight: var(--fw-medium); color: var(--color-gray); }
+    .form-group input { background: var(--color-light-gray); border-radius: var(--radius-sm); padding: 13px 14px; font-size: var(--fs-sm); }
+    .login-error { display: none; background: #FDEEEE; color: #D64545; font-size: var(--fs-xs); padding: 10px 14px; border-radius: var(--radius-sm); margin-bottom: var(--space-sm); }
+    .login-error.is-visible { display: block; }
+    .login-back { text-align: center; margin-top: var(--space-md); font-size: var(--fs-sm); }
+    .login-back a { color: var(--color-primary); font-weight: var(--fw-medium); }
+  </style>
+</head>
+<body>
+
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="logo">
+        <span class="logo-mark">
+          <img src="../assets/logo/logo.png" alt="Vívere Imóveis" />
+        </span>
+        <span data-company-name>Vívere Imóveis</span>
+      </div>
+      <h1>Painel administrativo</h1>
+      <p class="sub">Entre com sua conta de administrador</p>
+
+      <div class="login-error" data-login-error></div>
+
+      <form data-login-form>
+        <div class="form-group">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" name="email" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Senha</label>
+          <input type="password" id="login-password" name="password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" data-login-submit>Entrar</button>
+      </form>
+
+      <div class="login-back"><a href="../index.html">← Voltar para o site</a></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="../config/config.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/toast.js"></script>
+
+  <script>
+    (async function () {
+      // Se já estiver logado, pula direto para o painel
+      await Auth.redirectIfAuthenticated('admin.html');
+
+      const form = document.querySelector('[data-login-form]');
+      const errorBox = document.querySelector('[data-login-error]');
+      const submitBtn = document.querySelector('[data-login-submit]');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorBox.classList.remove('is-visible');
+
+        const email = form.email.value.trim();
+        const password = form.password.value;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Entrando...';
+
+        const { error } = await Auth.login(email, password);
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Entrar';
+
+        if (error) {
+          errorBox.textContent = 'E-mail ou senha inválidos. Verifique e tente novamente.';
+          errorBox.classList.add('is-visible');
+          return;
+        }
+
+        window.location.href = 'admin.html';
+      });
+    })();
+  </script>
+</body>
+</html>
