@@ -51,9 +51,7 @@
   <div class="login-wrap">
     <div class="login-card">
       <div class="logo">
-        <span class="logo-mark">
-          <img src="../assets/logo/logo.png" alt="Vívere Imóveis" />
-        </span>
+        <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>
         <span data-company-name>Vívere Imóveis</span>
       </div>
       <h1>Painel administrativo</h1>
@@ -93,9 +91,88 @@
       const errorBox = document.querySelector('[data-login-error]');
       const submitBtn = document.querySelector('[data-login-submit]');
 
+      /**
+       * Limite de tentativas de login (client-side).
+       * Isso é uma camada extra de UX/fricção — a proteção real contra força
+       * bruta é feita pelo próprio Supabase Auth (rate limit por IP no servidor,
+       * configurável em Authentication > Rate Limits no painel do Supabase).
+       * Como é armazenado em localStorage, alguém pode contornar limpando os
+       * dados do navegador — por isso não substitui a proteção do servidor.
+       */
+      const RATE_LIMIT_KEY = 'admin:login-attempts';
+      let countdownTimer = null;
+
+      function getAttemptState() {
+        try {
+          const raw = localStorage.getItem(RATE_LIMIT_KEY);
+          return raw ? JSON.parse(raw) : { count: 0, lockedUntil: 0 };
+        } catch (err) {
+          return { count: 0, lockedUntil: 0 };
+        }
+      }
+
+      function saveAttemptState(state) {
+        localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify(state));
+      }
+
+      function lockoutDuration(count) {
+        if (count >= 16) return 30 * 60 * 1000; // 30 min
+        if (count >= 12) return 10 * 60 * 1000; // 10 min
+        if (count >= 8) return 2 * 60 * 1000;   // 2 min
+        if (count >= 5) return 30 * 1000;       // 30 s
+        return 0;
+      }
+
+      function formatTime(ms) {
+        const totalSeconds = Math.ceil(ms / 1000);
+        const m = Math.floor(totalSeconds / 60);
+        const s = totalSeconds % 60;
+        return m > 0 ? `${m}min ${s}s` : `${s}s`;
+      }
+
+      function setFormDisabled(disabled) {
+        form.email.disabled = disabled;
+        form.password.disabled = disabled;
+        submitBtn.disabled = disabled;
+      }
+
+      function applyLock(remainingMs) {
+        setFormDisabled(true);
+        errorBox.classList.add('is-visible');
+
+        clearInterval(countdownTimer);
+        countdownTimer = setInterval(() => {
+          const state = getAttemptState();
+          const remaining = state.lockedUntil - Date.now();
+          if (remaining <= 0) {
+            clearInterval(countdownTimer);
+            setFormDisabled(false);
+            submitBtn.textContent = 'Entrar';
+            errorBox.classList.remove('is-visible');
+            return;
+          }
+          submitBtn.textContent = `Aguarde ${formatTime(remaining)}`;
+          errorBox.textContent = `Muitas tentativas incorretas. Tente novamente em ${formatTime(remaining)}.`;
+        }, 500);
+      }
+
+      // Se a página for recarregada durante um bloqueio ativo, mantém o bloqueio
+      (function checkInitialLock() {
+        const state = getAttemptState();
+        const remaining = state.lockedUntil - Date.now();
+        if (remaining > 0) applyLock(remaining);
+      })();
+
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         errorBox.classList.remove('is-visible');
+
+        const state = getAttemptState();
+        const remaining = state.lockedUntil - Date.now();
+        if (remaining > 0) {
+          applyLock(remaining);
+          return;
+        }
 
         const email = form.email.value.trim();
         const password = form.password.value;
@@ -105,15 +182,28 @@
 
         const { error } = await Auth.login(email, password);
 
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Entrar';
-
         if (error) {
-          errorBox.textContent = 'E-mail ou senha inválidos. Verifique e tente novamente.';
-          errorBox.classList.add('is-visible');
+          const newState = getAttemptState();
+          newState.count = (newState.count || 0) + 1;
+          const duration = lockoutDuration(newState.count);
+
+          if (duration > 0) {
+            newState.lockedUntil = Date.now() + duration;
+            saveAttemptState(newState);
+            applyLock(duration);
+          } else {
+            saveAttemptState(newState);
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Entrar';
+            const attemptsLeft = 5 - newState.count;
+            errorBox.textContent = `E-mail ou senha inválidos. Verifique e tente novamente.${attemptsLeft > 0 ? ` (${attemptsLeft} tentativa(s) antes de um bloqueio temporário)` : ''}`;
+            errorBox.classList.add('is-visible');
+          }
           return;
         }
 
+        // Login bem-sucedido: zera o contador de tentativas
+        localStorage.removeItem(RATE_LIMIT_KEY);
         window.location.href = 'admin.html';
       });
     })();
